@@ -28,17 +28,17 @@ _**There is a test project included that mocks the whole cycle of receiving and 
 ### Database and domain setup
 Let's start out by creating our database and mapping out our domain.
 
-To start let's take a look at our [Models folder](https://github.com/Greenmachine52/efcore-polymorphism/tree/main/GenericDataPointHandlingDemo/Models)
+To start let's take a look at our [Models folder](https://github.com/Greenmachine52/ef-core-polymorphism/tree/main/GenericDataPointHandlingDemo/Models)
 
 As you can see. It contains an Abstract class as the base of each hierarchy (The aforementioned Sensors, Datapoints, and Thresholds).
 A concrete Sensor represents a concrete model of a sensor that is mapped to the base abstract class of another hierarchy. 
 
 This allows us to support relationship mapping between their respective concrete implementations. 
 
-One interesting thing to note is the properties of the [Threshold class](https://github.com/Greenmachine52/efcore-polymorphism/blob/main/GenericDataPointHandlingDemo/Models/Thresholds/BaseThreshold.cs), Since it has a High and Low Threshold Value.
+One interesting thing to note is the properties of the [Threshold class](https://github.com/Greenmachine52/ef-core-polymorphism/blob/main/GenericDataPointHandlingDemo/Models/Thresholds/BaseThreshold.cs), Since it has a High and Low Threshold Value.
 These are typically the upper and lower limits on the incoming data points has to be in between of.
 
-Our abstract classes will be used in the [Context class](https://github.com/Greenmachine52/efcore-polymorphism/blob/main/GenericDataPointHandlingDemo/Migrations/Context.cs) to configure [using one table per hierarchy ](https://www.entityframeworktutorial.net/code-first/inheritance-strategy-in-code-first.aspx#:~:text=Table%20per%20Hierarchy%20(TPH)%3A,mapping%20strategy%20in%20Entity%20Framework.) 
+Our abstract classes will be used in the [Context class](https://github.com/Greenmachine52/ef-core-polymorphism/blob/main/GenericDataPointHandlingDemo/Migrations/Context.cs) to configure [using one table per hierarchy ](https://www.entityframeworktutorial.net/code-first/inheritance-strategy-in-code-first.aspx#:~:text=Table%20per%20Hierarchy%20(TPH)%3A,mapping%20strategy%20in%20Entity%20Framework.) 
 
 Using an abstract class will be tremendously helpful in keeping our code minimalistic since one of the aims here is to avoid referencing concrete implementations. (This will be discussed in the Logics and Data Resolution Chapter)
 
@@ -52,7 +52,7 @@ This part should be the simplest, we have one controller that has a separate met
 
 So here's where things get a bit more interesting. That should be looked at here.
 
-If you take a look at the classes that inherit the abstract Threshold class - they all implement the [IResolvable interface](https://github.com/Greenmachine52/efcore-polymorphism/blob/main/GenericDataPointHandlingDemo/Models/Thresholds/IResolvableThreshold.cs).
+If you take a look at the classes that inherit the abstract Threshold class - they all implement the [IResolvable interface](https://github.com/Greenmachine52/ef-core-polymorphism/blob/main/GenericDataPointHandlingDemo/Models/Thresholds/IResolvableThreshold.cs).
 
 As you can see. This interface means, that any threshold can Resolve a certain type of incoming data.
 
